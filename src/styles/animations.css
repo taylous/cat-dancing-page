@@ -1,0 +1,134 @@
+/* ── 고양이 스테이지 ── */
+.cat-stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 280px;
+  margin: 2rem auto;
+}
+
+.cat-image {
+  width: 180px;
+  height: auto;
+  will-change: transform;
+  filter: drop-shadow(0 8px 16px rgba(0,0,0,0.4));
+}
+
+.cat-container {
+  position: relative;
+  z-index: 2;
+}
+
+.cat-shadow {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(0,0,0,0.35) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: 1;
+  animation: shadow-pulse 0.6s ease-in-out infinite alternate;
+}
+
+@keyframes shadow-pulse {
+  from { transform: translateX(-50%) scaleX(1);   opacity: 0.35; }
+  to   { transform: translateX(-50%) scaleX(0.75); opacity: 0.15; }
+}
+
+/* ── 정지 상태 ── */
+.dance-idle {
+  animation: idle-breathe 2s ease-in-out infinite;
+}
+@keyframes idle-breathe {
+  0%, 100% { transform: scaleY(1);    translateY(0); }
+  50%       { transform: scaleY(1.03) translateY(-3px); }
+}
+
+/* ── 바운스 댄스 ── */
+.dance-bounce {
+  animation: bounce 0.5s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+@keyframes bounce {
+  0%   { transform: translateY(0)    rotate(-4deg) scaleX(1.02); }
+  50%  { transform: translateY(-40px) rotate(0deg)  scaleX(1); }
+  100% { transform: translateY(0)    rotate(4deg)  scaleX(1.02); }
+}
+
+/* ── 스핀 댄스 ── */
+.dance-spin {
+  animation: spin 0.8s linear infinite;
+  transform-origin: center center;
+}
+@keyframes spin {
+  0%   { transform: rotate(0deg)   scale(1); }
+  25%  { transform: rotate(90deg)  scale(1.1); }
+  50%  { transform: rotate(180deg) scale(1); }
+  75%  { transform: rotate(270deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* ── 웨이브 댄스 ── */
+.dance-wave {
+  animation: wave 0.6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+@keyframes wave {
+  0%   { transform: rotate(-12deg) translateY(0); }
+  25%  { transform: rotate(0deg)   translateY(-15px); }
+  50%  { transform: rotate(12deg)  translateY(0); }
+  75%  { transform: rotate(0deg)   translateY(-15px); }
+  100% { transform: rotate(-12deg) translateY(0); }
+}
+
+/* ── 그루브 댄스 ── */
+.dance-groove {
+  animation: groove 0.4s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+@keyframes groove {
+  0%   { transform: translateX(-18px) translateY(0)   rotate(-5deg) scaleY(1); }
+  25%  { transform: translateX(0)      translateY(-20px) rotate(0deg)  scaleY(1.05); }
+  50%  { transform: translateX(18px)  translateY(0)   rotate(5deg)  scaleY(1); }
+  75%  { transform: translateX(0)      translateY(-20px) rotate(0deg)  scaleY(1.05); }
+  100% { transform: translateX(-18px) translateY(0)   rotate(-5deg) scaleY(1); }
+}
+
+/* ── 음표 ── */
+.music-notes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.note {
+  position: absolute;
+  font-size: 1.6rem;
+  opacity: 0;
+  color: var(--accent);
+  text-shadow: 0 0 8px rgba(245,166,35,0.6);
+}
+
+.note-1 { left: 12%;  top: 30%; }
+.note-2 { left: 75%;  top: 10%; }
+.note-3 { left: 5%;   top: 60%; }
+.note-4 { left: 82%;  top: 50%; }
+
+.notes-active .note-1 { animation: float-note 1.2s ease-out 0s    infinite; }
+.notes-active .note-2 { animation: float-note 1.2s ease-out 0.3s  infinite; }
+.notes-active .note-3 { animation: float-note 1.2s ease-out 0.6s  infinite; }
+.notes-active .note-4 { animation: float-note 1.2s ease-out 0.9s  infinite; }
+
+@keyframes float-note {
+  0%   { opacity: 0;   transform: translateY(0)    scale(0.8); }
+  20%  { opacity: 1;   transform: translateY(-15px) scale(1); }
+  80%  { opacity: 0.8; transform: translateY(-50px) scale(1.1); }
+  100% { opacity: 0;   transform: translateY(-80px) scale(0.8); }
+}

@@ -1,0 +1,77 @@
+/* ── 전체 레이아웃 ── */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(160deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+}
+
+/* ── 헤더 ── */
+.app-header {
+  text-align: center;
+  padding: 2.5rem 1rem 0.5rem;
+}
+
+.title {
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  font-weight: 900;
+  background: linear-gradient(135deg, #f5a623, #e94560);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.4rem;
+}
+
+.subtitle {
+  font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+  color: rgba(234,234,234,0.65);
+  letter-spacing: 0.04em;
+}
+
+/* ── 메인 ── */
+.app-main {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem 1rem 2rem;
+  width: 100%;
+}
+
+.card {
+  background: rgba(22, 33, 62, 0.75);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+  padding: 2rem 2.5rem 2.5rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+  backdrop-filter: blur(12px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  max-width: 420px;
+  width: 100%;
+}
+
+/* ── 푸터 ── */
+.app-footer {
+  padding: 1.2rem;
+  color: rgba(234,234,234,0.35);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* ── 반응형 ── */
+@media (max-width: 480px) {
+  .card {
+    padding: 1.5rem 1.2rem 2rem;
+    border-radius: 18px;
+  }
+}
+
+@media (min-width: 768px) {
+  .card {
+    min-width: 380px;
+  }
+}
